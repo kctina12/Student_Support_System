@@ -20,7 +20,6 @@ Security Considerations
 Future Improvements
 Screenshots
 Author
-License
 Project Overview
 
 The Student Support Case Management System gives students a single platform to register, log in and submit support requests relating to:
