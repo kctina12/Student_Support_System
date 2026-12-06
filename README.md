@@ -162,6 +162,19 @@ Replace the placeholder with your generated secret key.
 
 Step 5: Run the application
 powershell
+2. Create and activate a virtual environment
+bash
+py -m venv .venv
+.venv\Scripts\activate.ps1
+3. Install dependencies
+bash
+py -m pip install -r requirements.txt
+4. Set a secret key (recommended) by creating '.env' file because your application
+loads the key from that file
+bash
+set SECRET_KEY=your-own-long-random-string
+5. Run the application
+bash
 py app.py
 Open your browser and visit:
 http://127.0.0.1:5000
@@ -187,6 +200,21 @@ The application is an academic prototype. Additional security measures, includin
 9. Testing
 
 Automated tests were implemented using pytest.
+SCREENSHOTS
+NOTE: Screenshots will be added as the interface is completed.
+Screenshots
+
+# Student Dashboard
+![Student Dashboard](screenshots/student_dashboard.png)
+
+# Staff Case Management
+![Staff Case Management](screenshots/staff_case_detail.png)
+
+# Student Access Control
+![Access Denied](screenshots/access_control.png)
+
+# Support Request Form
+![Support Request Form](screenshots/submit_case.png)
 
 The current test suite contains seven tests covering:
 
@@ -226,13 +254,9 @@ Screenshots of the student interface, staff dashboard, case-management pages and
 - access_control.png
 
 12. Author
-Faustina Kelechi Ewulonu**  
-MSc Data Science and Artificial Intelligence
-GitHub: @kctina12
-
-
-
-
-
+Faustina Kelechi Ewulonu 
 MSc Data Science and Artificial Intelligence  
 GitHub: [@kctina12](https://github.com/kctina12)
+
+
+
