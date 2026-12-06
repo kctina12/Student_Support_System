@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Support Request{% endblock %}
+
+{% block content %}
+
+<h2>Submit a Support Request</h2>
+
+<p>Please complete the form below to request support from the university.</p>
+
+<form method="POST" action="{{ url_for('submit_case') }}">
+
+    {{ form.hidden_tag() }}
+
+    <div style="margin: 20px 0;">
+        {{ form.title.label }}
+        <br>
+        {{ form.title(
+            placeholder="Enter a title for your request",
+            style="width:100%; padding:12px; margin-top:8px;"
+        ) }}
+        {% for error in form.title.errors %}
+            <p style="color:red;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin: 20px 0;">
+        {{ form.category.label }}
+        <br>
+        {{ form.category(
+            style="width:100%; padding:12px; margin-top:8px;"
+        ) }}
+        {% for error in form.category.errors %}
+            <p style="color:red;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin: 20px 0;">
+        {{ form.description.label }}
+        <br>
+        {{ form.description(
+            rows="6",
+            placeholder="Explain the support you need...",
+            style="width:100%; padding:12px; margin-top:8px;"
+        ) }}
+        {% for error in form.description.errors %}
+            <p style="color:red;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    {{ form.submit(
+        value="Submit Support Request",
+        style="background:#12345a; color:white; padding:12px 25px; border:none; border-radius:5px; cursor:pointer;"
+    ) }}
+
+</form>
+
+{% endblock %}

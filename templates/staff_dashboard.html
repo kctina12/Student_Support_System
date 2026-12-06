@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Staff Case Management Dashboard</h2>
+
+    <p>Welcome to the student support case management area.</p>
+
+    <hr>
+
+    <h4>All Student Support Requests</h4>
+
+    {% if cases %}
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Request ID</th>
+                <th>Student</th>
+                <th>Category</th>
+                <th>Request Title</th>
+                <th>Date Submitted</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for case in cases %}
+            <tr>
+                <td>{{ case.id }}</td>
+                <td>{{ case.student.full_name }}</td>
+                <td>{{ case.category.category_name }}</td>
+                <td>{{ case.title }}</td>
+                <td>{{ case.created_at.strftime('%d %B %Y') }}</td>
+                <td>{{ case.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No student support requests have been submitted yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -13,11 +13,11 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #263445;
-        }
+       body {
+    font-family: "Times New Roman", Times, serif;
+    background: #f4f7fb;
+    color: #263445;
+}
 
         header {
             background: #12345a;
@@ -40,7 +40,7 @@
         }
 
         main {
-            max-width: 1000px;
+            max-width: 1280px;
             margin: 40px auto;
             padding: 25px;
         }
@@ -74,10 +74,24 @@
     <h2>Student Support Portal</h2>
 
     <nav>
-        <a href="/">Home</a>
-        <a href="/register">Register</a>
-        <a href="/login">Login</a>
+        {% if current_user.is_authenticated %}
+            {% if current_user.role in ['support_staff', 'admin'] %}
+                <a href="{{ url_for('staff_cases') }}">Staff case queue</a>
+            {% else %}
+                <a href="{{ url_for('home') }}">My dashboard</a>
+                <a href="{{ url_for('submit_case') }}">Submit a request</a>
+            {% endif %}
+            <span>Welcome, {{ current_user.full_name }}</span>
+            <form method="POST" action="{{ url_for('logout') }}" style="display: inline;">
+                {{ logout_form.hidden_tag() }}
+                {{ logout_form.submit(value="Logout") }}
+            </form>
+        {% else %}
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
     </nav>
+
 </header>
 
 <main>

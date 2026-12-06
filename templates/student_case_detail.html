@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}My Support Request{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <p><a href="{{ url_for('home') }}">← Back to my dashboard</a></p>
+
+    <h2>{{ case.title }}</h2>
+
+    <p>
+        <strong>Category:</strong>
+        {{ case.category.category_name }}
+    </p>
+
+    <p>
+        <strong>Date submitted:</strong>
+        {{ case.created_at.strftime('%d %B %Y') }}
+    </p>
+
+    <p>
+        <strong>Current status:</strong>
+        {{ case.status }}
+    </p>
+
+    <hr>
+
+    <h3>My submitted request</h3>
+    <p>{{ case.description }}</p>
+
+    <hr>
+
+    <h3>Updates from support staff</h3>
+
+    {% if case.updates %}
+        {% for update in case.updates|sort(attribute='created_at', reverse=True) %}
+            <div class="card" style="padding: 15px; margin-bottom: 12px;">
+                <p>{{ update.update_message }}</p>
+
+                <small>
+                    {{ update.created_at.strftime('%d %B %Y, %H:%M') }}
+                </small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No staff updates have been recorded yet.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

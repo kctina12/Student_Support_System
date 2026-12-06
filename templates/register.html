@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration{% endblock %}
+
+{% block content %}
+
+<h2>Create Your Student Account</h2>
+<p>Register to access the Student Support Portal.</p>
+
+<form method="POST" action="{{ url_for('register') }}">
+
+    {{ form.hidden_tag() }}
+
+    <div style="margin: 20px 0;">
+        {{ form.full_name.label }}
+        <br>
+        {{ form.full_name(
+            placeholder="Enter your full name",
+            style="width:100%; padding:12px; margin-top:8px;"
+        ) }}
+        {% for error in form.full_name.errors %}
+            <p style="color:red;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin: 20px 0;">
+        {{ form.email.label }}
+        <br>
+        {{ form.email(
+            placeholder="Enter your email address",
+            style="width:100%; padding:12px; margin-top:8px;"
+        ) }}
+        {% for error in form.email.errors %}
+            <p style="color:red;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin: 20px 0;">
+        {{ form.password.label }}
+        <br>
+        {{ form.password(
+            placeholder="Create a password (minimum 12 characters)",
+            style="width:100%; padding:12px; margin-top:8px;"
+        ) }}
+        {% for error in form.password.errors %}
+            <p style="color:red;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin: 20px 0;">
+        {{ form.confirm_password.label }}
+        <br>
+        {{ form.confirm_password(
+            placeholder="Confirm your password",
+            style="width:100%; padding:12px; margin-top:8px;"
+        ) }}
+        {% for error in form.confirm_password.errors %}
+            <p style="color:red;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    {{ form.submit(
+        value="Create Account",
+        style="background:#12345a; color:white; padding:12px 25px; border:none; border-radius:5px; cursor:pointer;"
+    ) }}
+
+</form>
+
+<p style="margin-top:20px;">
+    Already have an account?
+    <a href="{{ url_for('login') }}">Login here</a>
+</p>
+
+{% endblock %}

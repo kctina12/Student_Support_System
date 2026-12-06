@@ -1,0 +1,19 @@
+import unittest
+from math_functions import add
+
+# Create a test case class
+class TestMathOperations(unittest.TestCase):
+
+    # Define a test method
+    def test_add(self):
+
+        self.assertEqual(add(1, 2), 3)  # Test with positive numbers
+
+        self.assertEqual(add(-1, 1), 0)  # Test with negative and positive numbers
+
+        self.assertEqual(add(0, 0), 0)  # Test with zeros
+
+
+# Run the test
+if __name__ == '__main__':
+    unittest.main()

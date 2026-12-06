@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Welcome to the Student Support Portal</h2>
+
+<p>You are successfully logged in.</p>
+
+<p>
+    From here, you will be able to submit and monitor
+    your student support requests.
+</p>
+
+<div style="margin-top:25px;">
+    <a href="{{ url_for('submit_case') }}"
+       style="background:#12345a; color:white; padding:12px 20px;
+       text-decoration:none; border-radius:5px;">
+        Submit a Support Request
+    </a>
+</div>
+
+<hr style="margin:30px 0;">
+
+<h3>My Support Requests</h3>
+
+{% if student_cases %}
+
+<table style="width:100%; border-collapse:collapse; margin-top:20px;">
+
+    <thead>
+        <tr style="background:#12345a; color:white;">
+            <th style="padding:12px;">Request Title</th>
+            <th style="padding:12px;">Category</th>
+            <th style="padding:12px;">Date Submitted</th>
+            <th style="padding:12px;">Status</th>
+            <th style="padding:12px;">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for case in student_cases %}
+        <tr>
+            <td style="padding:12px; border-bottom:1px solid #ddd;">
+                {{ case.title }}
+            </td>
+
+            <td style="padding:12px; border-bottom:1px solid #ddd;">
+                {{ case.category.category_name }}
+            </td>
+
+            <td style="padding:12px; border-bottom:1px solid #ddd;">
+                {{ case.created_at.strftime('%d %B %Y') }}
+            </td>
+
+            <td style="padding:12px; border-bottom:1px solid #ddd;">
+                {{ case.status }}
+            </td>
+
+            <td style="padding:12px; border-bottom:1px solid #ddd;">
+                <a href="{{ url_for('student_case_detail', case_id=case.id) }}"
+                   style="background:#12345a; color:white;
+                   padding:8px 12px; text-decoration:none;
+                   border-radius:4px;">
+                    View Request
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% else %}
+
+<p style="margin-top:15px;">
+    You have not submitted any support requests yet.
+</p>
+
+{% endif %}
+
+{% endblock %}

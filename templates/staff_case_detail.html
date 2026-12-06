@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ case.title }} | Staff case{% endblock %}
+{% block content %}
+<style>
+    .back{color:#176b58;text-decoration:none;font-weight:600;font-size:13px}.case-title{margin:14px 0 5px;color:#173b37;font-size:25px}.case-meta{color:#6b7b74;font-size:12px;margin-bottom:20px}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:18px;align-items:start}.card{border:1px solid #e1e8e2;border-radius:10px;background:#fff;padding:20px;margin-bottom:16px}.card h2{font-size:16px;color:#21483d;margin:0 0 14px}.description{white-space:pre-wrap;color:#3d4e48;line-height:1.65;font-size:14px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}.field select,.field textarea{width:100%;padding:10px;border:1px solid #d8e0da;border-radius:7px;font:inherit;background:white}.field textarea{min-height:95px;resize:vertical}.button{display:inline-block;border:0;border-radius:7px;background:#176b58;color:#fff;padding:10px 14px;font:600 13px Arial;cursor:pointer}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf4ef;color:#32664f;font-size:11px;font-weight:bold}.entry{padding:12px 0;border-top:1px solid #edf0ed}.entry:first-of-type{border-top:0}.entry-head{display:flex;justify-content:space-between;gap:12px;color:#73817b;font-size:11px;margin-bottom:6px}.entry p{margin:0;white-space:pre-wrap;line-height:1.55;font-size:13px}.internal{border-left:3px solid #d3a051;padding-left:12px;background:#fffaf1;margin:8px 0}.private{color:#996b22;font-size:10px;text-transform:uppercase;letter-spacing:.6px;margin-left:5px}.flash{background:#e8f4eb;color:#216742}.flash.danger{background:#fff0ef;color:#933b35}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.case-title{font-size:22px}}
+</style>
+<a class="back" href="{{ url_for('staff_cases') }}">← Back to case queue</a>
+<h1 class="case-title">{{ case.title }}</h1>
+<div class="case-meta">{{ case.student.full_name }} · {{ case.category.category_name }} · Submitted {{ case.created_at.strftime('%d %B %Y') }} · Priority: {{ case.priority }}</div>
+<div class="grid">
+    <div>
+        <section class="card"><h2>Student submission</h2><div class="description">{{ case.description }}</div></section>
+        <section class="card" id="internal-notes"><h2>Internal staff notes <span class="private">Staff only</span></h2>
+            {% for note in case.internal_notes|sort(attribute='created_at', reverse=true) %}
+                <div class="entry internal"><div class="entry-head"><strong>{{ note.staff.full_name }}</strong><span>{{ note.created_at.strftime('%d %b %Y, %H:%M') }}</span></div><p>{{ note.note }}</p></div>
+            {% else %}<p class="muted">No internal notes have been added.</p>{% endfor %}
+            <form method="POST" action="{{ url_for('add_internal_note', case_id=case.id) }}">
+                {{ note_form.hidden_tag() }}<div class="field">{{ note_form.note.label }}{{ note_form.note(placeholder='Add context for other support staff…') }}</div>{{ note_form.submit(class_='button') }}
+            </form>
+        </section>
+        <section class="card" id="case-updates"><h2>Case updates</h2>
+            {% for update in case.updates|sort(attribute='created_at', reverse=true) %}
+                <div class="entry"><div class="entry-head"><strong>{{ update.staff.full_name }} · {{ update.status }}</strong><span>{{ update.created_at.strftime('%d %b %Y, %H:%M') }}</span></div><p>{{ update.update_message }}</p></div>
+            {% else %}<p class="muted">No updates have been recorded.</p>{% endfor %}
+            <form method="POST" action="{{ url_for('record_case_update', case_id=case.id) }}">
+                {{ update_form.hidden_tag() }}<div class="field">{{ update_form.update_message.label }}{{ update_form.update_message(placeholder='Record a call, email, referral, or next step…') }}</div>{{ update_form.submit(class_='button') }}
+            </form>
+        </section>
+    </div>
+    <aside class="card"><h2>Case management</h2>
+        <form method="POST" action="{{ url_for('manage_case', case_id=case.id) }}">
+            {{ management_form.hidden_tag() }}
+            <div class="field">{{ management_form.assigned_staff_id.label }}{{ management_form.assigned_staff_id() }}</div>
+            <div class="field">{{ management_form.status.label }}{{ management_form.status() }}</div>
+            {{ management_form.submit(class_='button') }}
+        </form>
+        <div class="entry" style="margin-top:17px"><div class="muted">Current status</div><span class="pill">{{ case.status }}</span></div>
+        <div class="entry"><div class="muted">Assigned to</div><strong>{{ case.assigned_staff.full_name if case.assigned_staff else 'Unassigned' }}</strong></div>
+        <div class="entry"><div class="muted">Last updated</div>{{ case.last_updated_at.strftime('%d %B %Y, %H:%M') }}</div>
+    </aside>
+</div>
+{% endblock %}

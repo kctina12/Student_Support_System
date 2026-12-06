@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Staff case queue | Student Support Portal{% endblock %}
+{% block content %}
+<style>
+    .staff-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+    .staff-head h1{font-size:28px;color:#173b37;margin:5px 0 7px}.staff-head p{color:#64756f}
+    .eyebrow{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:bold;color:#24735d}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:13px;margin:20px 0 24px}
+    .stat{padding:17px;background:#f6f9f6;border:1px solid #e4ebe5;border-radius:10px}.stat span{font-size:12px;color:#697a73}.stat strong{display:block;font-size:25px;color:#173b37;margin-top:7px}
+    .filters{display:flex;gap:10px;margin-bottom:13px}.filters input,.filters select{font:inherit;border:1px solid #d8e0da;border-radius:7px;padding:10px 12px;background:white}.filters input{flex:1;min-width:160px}.button{display:inline-block;border:0;border-radius:7px;background:#176b58;color:#fff;padding:10px 14px;text-decoration:none;font:600 13px Arial;cursor:pointer}.button.secondary{background:#edf4ef;color:#245c49;border:1px solid #d8e6dc}
+    .table-scroll{overflow:auto;border:1px solid #e2e9e3;border-radius:10px}table{width:100%;border-collapse:collapse;min-width:780px;background:white}th{text-align:left;padding:12px 13px;background:#f2f6f3;color:#63736d;font-size:11px;text-transform:uppercase;letter-spacing:.6px}td{padding:13px;border-top:1px solid #edf0ed;vertical-align:top;font-size:13px}td a{color:#176b58;font-weight:600;text-decoration:none}.muted{color:#76847e;font-size:12px;margin-top:4px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf4ef;color:#32664f;font-size:11px;font-weight:bold}.status-new{background:#fff2dc;color:#976014}.status-in-progress{background:#e9f2fb;color:#346a9a}.status-awaiting-student{background:#f0ebfa;color:#71549b}.status-closed{background:#e7f4eb;color:#26724b}.empty{padding:35px;text-align:center;color:#697a73}
+    @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.staff-head{align-items:flex-start;flex-direction:column}.filters{flex-wrap:wrap}.filters input{flex-basis:100%}}
+</style>
+<div class="staff-head"><div><div class="eyebrow">Staff workspace</div><h1>Case queue</h1><p>Review submitted support requests and coordinate follow-up.</p></div></div>
+<section class="stats">
+    <div class="stat"><span>Open cases</span><strong>{{ stats.open }}</strong></div>
+    <div class="stat"><span>Unassigned</span><strong>{{ stats.unassigned }}</strong></div>
+    <div class="stat"><span>New cases</span><strong>{{ stats.new }}</strong></div>
+    <div class="stat"><span>Closed cases</span><strong>{{ stats.closed }}</strong></div>
+</section>
+<form class="filters" method="GET" action="{{ url_for('staff_cases') }}">
+    <input type="search" name="q" value="{{ search }}" placeholder="Search by student, category, or request title">
+    <select name="status" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        {% for value in ['New', 'In Progress', 'Awaiting Student', 'Closed'] %}
+        <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ value }}</option>
+        {% endfor %}
+    </select>
+    <button class="button" type="submit">Filter</button>
+    {% if search or status_filter %}<a class="button secondary" href="{{ url_for('staff_cases') }}">Clear</a>{% endif %}
+</form>
+<div class="table-scroll"><table>
+    <thead><tr><th>Student</th><th>Support request</th><th>Priority</th><th>Status</th><th>Assigned staff</th><th>Submitted</th><th></th></tr></thead>
+    <tbody>
+    {% for case in cases %}
+        <tr>
+            <td><strong>{{ case.student.full_name }}</strong><div class="muted">{{ case.student.course or 'Student' }}</div></td>
+            <td><strong>{{ case.title }}</strong><div class="muted">{{ case.category.category_name }}</div></td>
+            <td>{{ case.priority }}</td>
+            <td><span class="pill status-{{ case.status|lower|replace(' ', '-') }}">{{ case.status }}</span></td>
+            <td>{{ case.assigned_staff.full_name if case.assigned_staff else 'Unassigned' }}</td>
+            <td>{{ case.created_at.strftime('%d %b %Y') }}</td>
+            <td><a href="{{ url_for('staff_case_detail', case_id=case.id) }}">Open</a></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="7" class="empty">No cases match these filters.</td></tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}
