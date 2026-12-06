@@ -218,6 +218,12 @@ Potential improvements include:
 11. Screenshots
 
 Screenshots of the student interface, staff dashboard, case-management pages and access-control features will be included to demonstrate the application.
+- student_login.png
+- student_dashboard.png
+- submit_case.png
+- staff_dashboard.png
+- staff_cases.png
+- access_control.png
 
 12. Author
 Faustina Kelechi Ewulonu**  
