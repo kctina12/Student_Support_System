@@ -1,141 +1,232 @@
-**STUDENT SUPPORT CASE MANAGEMENT SYSTEM
+Student Support Case Management System
 
-A secure, web-based application that helps universities manage student support requests in one centralised place.
+A web-based application developed with Python and Flask to help universities manage student support requests through a centralised platform.
 
-Status - In development
-Python -3.12+
-Framework - Flask
+Project status: In development  
+Language: Python 3.12+  
+Framework: Flask  
+Database: SQLite
 
-Note: This is an academic project built for an MSc Data Science and Artificial Intelligence assessment. It is not intended for use with real student data.
+Academic project notice: This application was developed for an MSc Data Science and Artificial Intelligence assessment. It is intended for demonstration and educational purposes and should not be used to store real student data.
 
-Table of Contents
-Project Overview
-Problem Statement
-Objectives
-Technologies Used
-Features and Progress
-Project Structure
-Installation and Setup
-Security Considerations
-Future Improvements
-Screenshots
-Author
-Project Overview
+ Table of Contents
 
-The Student Support Case Management System gives students a single platform to register, log in and submit support requests relating to:
+1. Project Overview
+2. Problem Statement
+3. Objectives
+4. Technologies Used
+5. Features Implemented
+6. Project Structure
+7. Installation and Setup
+8. Security Considerations
+9. Testing
+10. Limitations and Future Improvements
+11. Screenshots
+12. Author
 
-Wellbeing
-Academic difficulties
-Financial concerns
-Disability support
-Accommodation issues
+ 1. Project Overview
 
-Authorised university support staff can then manage cases, monitor progress and maintain records of support activity.
+The Student Support Case Management System provides a centralised platform where students can register, log in and submit support requests relating to:
 
-Problem Statement
+- Academic difficulties
+- Financial concerns
+- Wellbeing
+- Disability support
+- Accommodation issues
+- Other support needs
 
-Many universities still rely on emails and manual processes to handle student support requests. This can lead to delayed responses, poor record keeping, difficulty 
-tracking cases and the risk of confidential student information being exposed.
+Authorised support staff can access submitted cases, assign cases to staff members, update case statuses, record progress and maintain confidential internal notes.
 
-This project addresses these issues with a secure, centralised case management application.
+The system distinguishes between student and staff access to protect sensitive support information.
 
-Objectives
-Provide secure student registration and login.
-Allow students to submit support requests.
-Organise requests into support categories.
-Enable staff to manage and update cases.
-Maintain accurate student support records.
-Improve communication, accountability and case tracking.
-Protect confidential student information.
-Technologies Used
-Area	               Technology
-Language     	       Python
-Web framework  	     Flask
-Database	           SQLite
-ORM                	 Flask-SQLAlchemy
-Authentication	     Flask-Login
-Frontend	           HTML and CSS
-Editor	             Visual Studio Code
-Version control	     Git and GitHub
+ 2. Problem Statement
 
-FEATURES AND PROGRESS
-✔ Student registration
-✔ Secure login and logout
-✔ Database-backed user records
- Student support case submission
- Support category management
- Case tracking and status updates
- Role-based access control (student / staff)
- Staff dashboard
+Universities may rely on emails and spreadsheets to manage student support requests. These manual processes can result in delayed responses, inconsistent record keeping, limited accountability and risks of confidential information being exposed.
 
-Update: the tick good are the ones completed.
+This project addresses these challenges by providing a centralised web application for submitting, tracking and managing student support cases.
 
-PROJECT STRUCTURE
+3. Objectives
 
-Student_Support_System/
+- Provide student registration and secure login.
+- Allow students to submit support requests.
+- Organise requests into relevant support categories.
+- Allow students to view their own submitted cases.
+- Enable authorised staff to manage and assign cases.
+- Support case status updates and progress tracking.
+- Maintain confidential staff-only notes.
+- Support accountability through case records and an audit-log data model.
+- Apply security controls to protect student information.
+
+ 4. Technologies Used
+
+ Area | Technology
+ Programming language | Python 3.12 
+ Web framework | Flask 
+ Database | SQLite 
+ ORM | Flask-SQLAlchemy / SQLAlchemy 
+ Authentication | Flask-Login 
+ Forms and CSRF protection | Flask-WTF / WTForms 
+ Password security | Werkzeug 
+ Environment configuration | python-dotenv 
+ Frontend | HTML and CSS 
+ Testing | pytest 
+ Version control | Git and GitHub 
+ Development environment | Visual Studio Code 
+
+ 5. Features Implemented
+
+- Student registration and login.
+- Secure password hashing.
+- Student support request submission.
+- Support categories.
+- Student dashboard showing their own cases.
+- Student case details and progress updates.
+- Staff dashboard and case management.
+- Case assignment to support staff.
+- Case status management.
+- Staff-only internal notes.
+- Case update records.
+- Role-based access control.
+- Audit log model prepared for recording staff activities.
+- Form validation and CSRF protection.
+
+ 6. Project Structure
+
+Student_Support_System
 │
-├── templates/
+├── test
+│   └── test_student_access.py
+│
+├── templates
 │   ├── base.html
 │   ├── login.html
-│   └── register.html
+│   ├── register.html
+│   ├── home.html
+│   ├── submit_case.html
+│   ├── staff_dashboard.html
+│   ├── staff_cases.html
+│   ├── staff_case_detail.html
+│   └── student_case_detail.html
 │
 ├── app.py
 ├── config.py
 ├── models.py
+├── forms.py
+├── create_staff.py
+├── fix_database.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 
-The SQLite database (student_support.db) is created automatically when the app first runs and is excluded from version control.
+7. Installation and Setup
 
-Installation and Setup
-Prerequisites
-Python 3.12, later
-Git
-Visual Studio Code 
-1. Clone the repository
-bash
+ Prerequisites
+- Python 3.12 or later
+- Git
+- Visual Studio Code (recommended)
+
+Step 1: Clone the repository
+powershell
 git clone https://github.com/kctina12/Student_Support_System.git
 cd Student_Support_System
-2. Create and activate a virtual environment
-bash
-py -m venv venv
-venv\Scripts\activate
-3. Install dependencies
-bash
+
+Step 2: Create and activate a virtual environment
+powershell
+py -m venv .venv
+
+Activate the environment:
+powershell
+.venv/Scripts/Activate.ps1
+
+If PowerShell blocks activation, run:
+- powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+
+Then activate the environment again.
+
+Step 3: Install dependencies
+powershell
 py -m pip install -r requirements.txt
-4. Set a secret key (recommended)
-bash
-set SECRET_KEY=your-own-long-random-string
-5. Run the application
-bash
+
+Step 4: Configure the secret key
+
+Generate a random secret key:
+powershell
+py -c "import secrets; print(secrets.token_hex(32))"
+
+Create a '.env' file in the project root and add:
+
+SECRET_KEY=paste-your-generated-secret-key-here
+
+Replace the placeholder with your generated secret key.
+
+Step 5: Run the application
+powershell
 py app.py
+Open your browser and visit:
+http://127.0.0.1:5000
 
-Then open your browser and visit: http://127.0.0.1:5000
+Step 6: Run automated tests
+powershell
+py -m pytest test/test_student_access.py -v
 
-SECURITY CONSIDERATIONS
-Passwords are stored as hashes, never as plain text.
-Session management is handled by Flask-Login.
-Secrets such as SECRET_KEY should be set through environment variables and never committed to the repository.
-The database file is excluded via .gitignore.
-Role-based access control is planned so only authorised staff can view and manage cases.
+8. Security Considerations
+The application incorporates several security controls:
 
-FUTURE IMPROVEMENTS
+- Password hashing: User passwords are stored as password hashes rather than plain text.
+- Authentication: Flask-Login manages authenticated user sessions.
+- Role-based access control: Student and staff accounts have different permissions.
+- Authorisation checks: Students can only access their own support cases.
+- Confidentiality: Internal staff notes are restricted to authorised staff.
+- CSRF protection: Flask-WTF protects form submissions against cross-site request forgery.
+- Input validation: WTForms validates submitted information.
+- Secret management: The application loads its secret key from a local environment configuration file.
+- Audit-log model: An audit log database model has been created to support future recording of system activities. Full audit logging functionality remains a future improvement.
+The application is an academic prototype. Additional security measures, including production deployment configuration, encrypted database storage, secure cookie settings, backups and more extensive security testing, would be required before real-world use.
 
-Staff dashboard with filtering and search
-Email notifications for case updates
-Audit logs of staff actions
-File attachments for supporting evidence
-Deployment to a cloud platform
-Automated tests
+9. Testing
 
-SCREENSHOTS
-NOT: Screenshots will be added as the interface is completed.
+Automated tests were implemented using pytest.
 
-Author
+The current test suite contains seven tests covering:
 
-Faustina Kelechi Ewulonu MSc Data Science and Artificial Intelligence GitHub: @kctina12
+1. Preventing students from viewing another student's case.
+2. Preventing students from accessing the staff dashboard.
+3. Preventing students from adding internal staff notes.
+4. Confirming that support staff can access the staff dashboard.
+5. Confirming that support staff can add internal notes.
+6. Ensuring students cannot see internal staff notes.
+7. Rejecting support request titles that are too short.
 
-Author
+Latest test result:** 7 passed.
 
-Your Name MSc Data Science and Artificial Intelligence GitHub: @kctina12
+These tests verify selected application functionality and access-control behaviours. They do not represent a complete security assessment.
+
+10. Limitations and Future Improvements
+
+Potential improvements include:
+- Email notifications for case updates.
+- File attachments for supporting evidence.
+- More comprehensive unit, integration and security testing.
+- Database encryption and secure backup mechanisms.
+- Improved administrative user-management functionality.
+- Production deployment using a secure web server.
+- Enhanced monitoring and reporting features.
+- Formal database migrations.
+- Further development and integration of audit logging.
+  
+11. Screenshots
+
+Screenshots of the student interface, staff dashboard, case-management pages and access-control features will be included to demonstrate the application.
+
+12. Author
+Faustina Kelechi Ewulonu**  
+MSc Data Science and Artificial Intelligence
+GitHub: @kctina12
+
+
+
+
+
+MSc Data Science and Artificial Intelligence  
+GitHub: [@kctina12](https://github.com/kctina12)
